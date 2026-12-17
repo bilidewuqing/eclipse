@@ -49,7 +49,9 @@ function victory(){enemy=null;state.coins+=25;state.xp+=40;let level=false;if(st
 function defeat(){state.hp=Math.max(1,Math.floor(state.maxHp*.35));state.mp=Math.max(0,state.mp);save();render(`${scene('🌫️','意识模糊','THE PLATFORM IS SILENT')}<div class="title">你暂时失去了意识</div><p class="story">再次醒来时，你发现自己回到了月台入口。那个身影仍然站在那里。</p><button class="btn primary" id="retry">重新挑战</button><button class="btn" id="town">返回城市</button>`);$('retry').onclick=()=>battleStart(true);$('town').onclick=home}
 function ending(){setScene('ending','CHAPTER 01 · COMPLETE');render(`<div class="tiny gold">CHAPTER 01 · COMPLETE</div>${scene('🌑','ECLIPSE','THE FIRST SILENCE')}<div class="title">第一章：无人回应的车站</div><span class="pill">章节完成</span><section class="panel story">列车终于进站。车门缓缓打开，车厢里没有乘客，只有一盏忽明忽暗的灯。<br><br>广播再次响起：<br><em>「欢迎来到另一侧。」</em><br><br>你知道，这只是开始。</section>${stats()}<button class="btn primary" id="home">返回主界面</button><div class="notice">第一章试玩版 · 后续章节尚未开放</div>`);$('home').onclick=home}
 function toggleAudio(){if(!audioCtx){let AC=window.AudioContext||window.webkitAudioContext;if(!AC){toast('此浏览器不支持网页音频');return}audioCtx=new AC()}if(audioCtx.state==='suspended')audioCtx.resume();audioOn=!audioOn;if(audioOn){let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=55;gain.gain.value=.018;osc.connect(gain);gain.connect(audioCtx.destination);osc.start();window._eclipseOsc=osc;window._eclipseGain=gain;$('sound').textContent='♫ 背景氛围音：开启'}else{if(window._eclipseGain)window._eclipseGain.gain.value=0;$('sound').textContent='♫ 背景氛围音：关闭'}}
+state=fresh();
 title();
 })();
 </script>
-</body></html>
+</body>
+</html>
